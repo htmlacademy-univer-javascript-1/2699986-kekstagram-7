@@ -49,7 +49,7 @@ const createComment = () => {
 
   return {
     id: commentId,
-    avatar: 'img/avatar-' + getRandomInteger(1, 6) + '.svg',
+    avatar: `img/avatar-${getRandomInteger(1, 6)}.svg`,
     message: messageParts.join(' '),
     name: getRandomArrayElement(commentNames)
   };
@@ -65,7 +65,7 @@ const createPhotoDescription = (id) => {
 
   return {
     id: id,
-    url: 'photos/' + id + '.jpg',
+    url: `photos/${id}.jpg`,
     description: getRandomArrayElement(photoDescriptions),
     likes: getRandomInteger(15, 200),
     comments: comments
