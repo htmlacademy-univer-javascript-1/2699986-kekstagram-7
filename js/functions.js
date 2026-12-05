@@ -18,3 +18,7 @@ const getDigits = function (value) {
 
   return parseInt(digits, 10);
 };
+
+window.checkStringLength = checkStringLength;
+window.isPalindrome = isPalindrome;
+window.getDigits = getDigits;
