@@ -1,3 +1,4 @@
+import { resetImageEffects } from './effects.js';
 const uploadForm = document.querySelector('.img-upload__form');
 const fileInput = uploadForm.querySelector('.img-upload__input');
 const overlay = uploadForm.querySelector('.img-upload__overlay');
@@ -49,6 +50,7 @@ const closeUploadForm = () => {
   uploadForm.reset();
   fileInput.value = '';
   pristine.reset();
+  resetImageEffects();
 };
 
 const onDocumentKeydown = (evt) => {
