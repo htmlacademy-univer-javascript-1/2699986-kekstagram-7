@@ -1,10 +1,16 @@
-import { resetImageEffects } from './effects.js';
+import { resetImageEffects, onSmallerButtonClick, onBiggerButtonClick } from './effects.js';
+
 const uploadForm = document.querySelector('.img-upload__form');
 const fileInput = uploadForm.querySelector('.img-upload__input');
 const overlay = uploadForm.querySelector('.img-upload__overlay');
 const cancelButton = uploadForm.querySelector('.img-upload__cancel');
 const hashtagsInput = uploadForm.querySelector('.text__hashtags');
 const descriptionInput = uploadForm.querySelector('.text__description');
+const smallerButton = document.querySelector('.scale__control--smaller');
+const biggerButton = document.querySelector('.scale__control--bigger');
+
+smallerButton.addEventListener('click', onSmallerButtonClick);
+biggerButton.addEventListener('click', onBiggerButtonClick);
 
 const pristine = new window.Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
@@ -44,6 +50,22 @@ pristine.addValidator(
   'Комментарий не должен быть длиннее 140 символов'
 );
 
+const showMessage = (type) => {
+  const template = document.querySelector(`#${type}`).content.querySelector(`.${type}`);
+  const messageElement = template.cloneNode(true);
+  messageElement.addEventListener('click', (evt) => {
+    if (evt.target.className === type || evt.target.classList.contains(`${type}__button`)) {
+      messageElement.remove();
+    }
+  });
+  document.addEventListener('keydown', (evt) => {
+    if (evt.key === 'Escape') {
+      messageElement.remove();
+    }
+  }, { once: true });
+  document.body.appendChild(messageElement);
+};
+
 const closeUploadForm = () => {
   overlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
@@ -70,6 +92,9 @@ const onDocumentKeydown = (evt) => {
 
 fileInput.addEventListener('change', () => {
   if (fileInput.files.length > 0) {
+    const file = fileInput.files[0];
+    document.querySelector('.img-upload__preview img').src = URL.createObjectURL(file);
+    resetImageEffects();
     overlay.classList.remove('hidden');
     document.body.classList.add('modal-open');
   }
@@ -83,7 +108,31 @@ cancelButton.addEventListener('click', (evt) => {
 document.addEventListener('keydown', onDocumentKeydown);
 
 uploadForm.addEventListener('submit', (evt) => {
-  if (!pristine.validate()) {
-    evt.preventDefault();
+  evt.preventDefault();
+
+  if (pristine.validate()) {
+    const submitButton = uploadForm.querySelector('#upload-submit');
+    submitButton.disabled = true;
+
+    const formData = new FormData(uploadForm);
+
+    fetch('https://29.javascript.htmlacademy.pro/kekstagram', {
+      method: 'POST',
+      body: formData,
+    })
+      .then((response) => {
+        if (response.ok) {
+          closeUploadForm();
+          showMessage('success');
+        } else {
+          showMessage('error');
+        }
+      })
+      .catch(() => {
+        showMessage('error');
+      })
+      .finally(() => {
+        submitButton.disabled = false;
+      });
   }
 });
