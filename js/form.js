@@ -1,4 +1,4 @@
-import { resetImageEffects } from './effects.js';
+import { resetImageEffects } from './effects.js'; 
 const uploadForm = document.querySelector('.img-upload__form');
 const fileInput = uploadForm.querySelector('.img-upload__input');
 const overlay = uploadForm.querySelector('.img-upload__overlay');
