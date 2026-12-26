@@ -135,4 +135,4 @@ effectRadios.forEach((radio) => {
   });
 });
 
-export { resetImageEffects };
+export { resetImageEffects, onSmallerButtonClick, onBiggerButtonClick };
