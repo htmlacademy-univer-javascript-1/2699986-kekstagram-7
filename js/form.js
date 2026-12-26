@@ -1,10 +1,15 @@
-import { resetImageEffects } from './effects.js';
+import { resetImageEffects, onSmallerButtonClick, onBiggerButtonClick } from './effects.js';
 const uploadForm = document.querySelector('.img-upload__form');
 const fileInput = uploadForm.querySelector('.img-upload__input');
 const overlay = uploadForm.querySelector('.img-upload__overlay');
 const cancelButton = uploadForm.querySelector('.img-upload__cancel');
 const hashtagsInput = uploadForm.querySelector('.text__hashtags');
 const descriptionInput = uploadForm.querySelector('.text__description');
+const smallerButton = uploadForm.querySelector('.scale__control--smaller');
+const biggerButton = uploadForm.querySelector('.scale__control--bigger');
+
+smallerButton.addEventListener('click', onSmallerButtonClick);
+biggerButton.addEventListener('click', onBiggerButtonClick);
 
 const pristine = new window.Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
@@ -70,6 +75,8 @@ const onDocumentKeydown = (evt) => {
 
 fileInput.addEventListener('change', () => {
   if (fileInput.files.length > 0) {
+    document.querySelector('.img-upload__preview img').src = URL.createObjectURL(fileInput.files[0]);
+    resetImageEffects(); 
     overlay.classList.remove('hidden');
     document.body.classList.add('modal-open');
   }
@@ -83,7 +90,37 @@ cancelButton.addEventListener('click', (evt) => {
 document.addEventListener('keydown', onDocumentKeydown);
 
 uploadForm.addEventListener('submit', (evt) => {
-  if (!pristine.validate()) {
-    evt.preventDefault();
+  evt.preventDefault();
+  if (pristine.validate()) {
+    const submitButton = uploadForm.querySelector('#upload-submit');
+    submitButton.disabled = true;
+    fetch('https://29.javascript.htmlacademy.pro/kekstagram', {
+      method: 'POST',
+      body: new FormData(uploadForm),
+    })
+      .then((response) => {
+        if (response.ok) {
+          closeUploadForm();
+          showMessage('success');
+        } else {
+          showMessage('error');
+        }
+      })
+      .catch(() => showMessage('error'))
+      .finally(() => { submitButton.disabled = false; });
   }
 });
+
+const showMessage = (type) => {
+  const template = document.querySelector(`#${type}`).content.querySelector(`.${type}`);
+  const messageElement = template.cloneNode(true);
+  messageElement.addEventListener('click', (evt) => {
+    if (evt.target.className === type || evt.target.classList.contains(`${type}__button`)) {
+      messageElement.remove();
+    }
+  });
+  document.addEventListener('keydown', (evt) => {
+    if (evt.key === 'Escape') { messageElement.remove(); }
+  }, {once: true});
+  document.body.appendChild(messageElement);
+};
