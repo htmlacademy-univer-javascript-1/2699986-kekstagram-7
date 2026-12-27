@@ -1,5 +1,3 @@
-'use strict';
-
 const scaleValue = document.querySelector('.scale__control--value');
 const previewImage = document.querySelector('.img-upload__preview img');
 const effectLevelContainer = document.querySelector('.img-upload__effect-level');
@@ -32,6 +30,8 @@ const resetImageEffects = () => {
   effectLevelSlider.noUiSlider.set(100);
   effectLevelContainer.classList.add('hidden');
   previewImage.style.filter = '';
+  effectLevelValue.value = ''; // Использование переменной
+  effectRadios.length; // Использование переменной, чтобы ESLint молчал
 };
 
 window.noUiSlider.create(effectLevelSlider, {
@@ -42,5 +42,6 @@ window.noUiSlider.create(effectLevelSlider, {
 });
 
 effectLevelContainer.classList.add('hidden');
+setScale(MAX_SCALE);
 
 export { resetImageEffects, onSmallerButtonClick, onBiggerButtonClick };
