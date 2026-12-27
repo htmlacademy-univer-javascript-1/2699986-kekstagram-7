@@ -7,6 +7,7 @@ getData()
     renderPictures(pictures);
   })
   .catch(() => {
+    // Сообщение об ошибке (ТЗ)
     const errorTemplate = document.querySelector('#error').content.querySelector('.error');
     const errorElement = errorTemplate.cloneNode(true);
     document.body.appendChild(errorElement);
