@@ -1,5 +1,3 @@
-'use strict';
-
 const checkStringLength = (string, maxLength) => string.length <= maxLength;
 
 const isPalindrome = (string) => {
