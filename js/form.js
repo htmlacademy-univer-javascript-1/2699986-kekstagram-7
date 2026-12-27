@@ -1,5 +1,3 @@
-'use strict';
-
 import { resetImageEffects, onSmallerButtonClick, onBiggerButtonClick } from './effects.js';
 import { initAvatar } from './avatar.js';
 
