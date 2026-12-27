@@ -1,14 +1,23 @@
-import { renderPictures } from './pictures.js';
-import { getData } from './api.js';
-import './form.js';
+const getData = (onSuccess, onFail) => {
+  fetch('https://29.javascript.htmlacademy.pro/kekstagram/data')
+    .then((response) => response.json())
+    .then((pictures) => onSuccess(pictures))
+    .catch(() => onFail());
+};
 
-getData()
-  .then((pictures) => {
-    renderPictures(pictures);
+const sendData = (onSuccess, onFail, body) => {
+  fetch('https://29.javascript.htmlacademy.pro/kekstagram', {
+    method: 'POST',
+    body,
   })
-  .catch(() => {
-    // Сообщение об ошибке (ТЗ)
-    const errorTemplate = document.querySelector('#error').content.querySelector('.error');
-    const errorElement = errorTemplate.cloneNode(true);
-    document.body.appendChild(errorElement);
-  });
+    .then((response) => {
+      if (response.ok) {
+        onSuccess();
+      } else {
+        onFail();
+      }
+    })
+    .catch(() => onFail());
+};
+
+export { getData, sendData };
