@@ -1,5 +1,3 @@
-'use strict';
-
 const FILE_TYPES = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
 const fileChooser = document.querySelector('.img-upload__input');
 const preview = document.querySelector('.img-upload__preview img');
