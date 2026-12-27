@@ -1,4 +1,6 @@
+import { resetImageEffects } from './effects.js';
 import { sendData } from './api.js';
+
 const uploadForm = document.querySelector('.img-upload__form');
 const fileInput = uploadForm.querySelector('.img-upload__input');
 const overlay = uploadForm.querySelector('.img-upload__overlay');
@@ -14,32 +16,55 @@ const pristine = new window.Pristine(uploadForm, {
   errorTextTag: 'div',
   errorTextClass: 'text-help'
 }, false);
+
+const showMessage = (type) => {
+  const template = document.querySelector(`#${type}`).content.querySelector(`.${type}`);
+  const messageElement = template.cloneNode(true);
+  messageElement.addEventListener('click', (evt) => {
+    if (evt.target.className === type || evt.target.classList.contains(`${type}__button`)) {
+      messageElement.remove();
+    }
+  });
+  document.addEventListener('keydown', (evt) => {
+    if (evt.key === 'Escape') {
+      messageElement.remove();
+    }
+  }, { once: true });
+  document.body.appendChild(messageElement);
+};
+
 const closeUploadForm = () => {
   overlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
   uploadForm.reset();
   fileInput.value = '';
   pristine.reset();
+  resetImageEffects();
 };
 
-cancelButton.addEventListener('click', () => closeUploadForm());
+fileInput.addEventListener('change', () => {
+  overlay.classList.remove('hidden');
+  document.body.classList.add('modal-open');
+});
+
+cancelButton.addEventListener('click', closeUploadForm);
+
 uploadForm.addEventListener('submit', (evt) => {
   evt.preventDefault();
   if (pristine.validate()) {
     const submitButton = uploadForm.querySelector('#upload-submit');
     submitButton.disabled = true;
-    fetch('https://29.javascript.htmlacademy.pro/kekstagram', {
-      method: 'POST',
-      body: new FormData(uploadForm),
-    })
-      .then((response) => {
-        if (response.ok) {
-          closeUploadForm();
-        } else {
-          throw new Error();
-        }
-      })
-      .catch(() => { /* сообщение об ошибке */ })
-      .finally(() => { submitButton.disabled = false; });
+    sendData(
+      () => {
+        closeUploadForm();
+        showMessage('success');
+      },
+      () => {
+        showMessage('error');
+      },
+      new FormData(uploadForm)
+    ).finally(() => {
+      submitButton.disabled = false;
+    });
   }
 });
