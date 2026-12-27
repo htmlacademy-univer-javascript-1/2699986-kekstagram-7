@@ -14,4 +14,3 @@ const renderPictures = (pictures) => {
 };
 
 export { renderPictures };
-
