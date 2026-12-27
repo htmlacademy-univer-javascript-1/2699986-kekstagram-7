@@ -1,3 +1,4 @@
+
 import { resetImageEffects } from './effects.js';
 import { sendData } from './api.js';
 
@@ -5,8 +6,13 @@ const uploadForm = document.querySelector('.img-upload__form');
 const fileInput = uploadForm.querySelector('.img-upload__input');
 const overlay = uploadForm.querySelector('.img-upload__overlay');
 const cancelButton = uploadForm.querySelector('.img-upload__cancel');
-const hashtagsInput = uploadForm.querySelector('.text__hashtags');
-const descriptionInput = uploadForm.querySelector('.text__description');
+const smallerButton = document.querySelector('.scale__control--smaller');
+const biggerButton = document.querySelector('.scale__control--bigger');
+
+initAvatar();
+
+smallerButton.addEventListener('click', onSmallerButtonClick);
+biggerButton.addEventListener('click', onBiggerButtonClick);
 
 const pristine = new window.Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
@@ -37,6 +43,7 @@ const closeUploadForm = () => {
   overlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
   uploadForm.reset();
+
   fileInput.value = '';
   pristine.reset();
   resetImageEffects();
@@ -67,4 +74,7 @@ uploadForm.addEventListener('submit', (evt) => {
       submitButton.disabled = false;
     });
   }
+
 });
+
+cancelButton.addEventListener('click', closeUploadForm);
