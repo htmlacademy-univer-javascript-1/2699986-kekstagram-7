@@ -1,30 +1,16 @@
-import { openBigPicture } from './big-picture.js';
-
 const pictureTemplate = document.querySelector('#picture').content.querySelector('.picture');
 const picturesContainer = document.querySelector('.pictures');
 
 const renderPictures = (pictures) => {
-  const picturesFragment = document.createDocumentFragment();
-
+  const fragment = document.createDocumentFragment();
   pictures.forEach((picture) => {
-    const pictureElement = pictureTemplate.cloneNode(true);
-    const imageElement = pictureElement.querySelector('.picture__img');
-
-    imageElement.src = picture.url;
-    imageElement.alt = picture.description;
-
-    pictureElement.querySelector('.picture__likes').textContent = picture.likes;
-    pictureElement.querySelector('.picture__comments').textContent = picture.comments.length;
-
-    pictureElement.addEventListener('click', (evt) => {
-      evt.preventDefault();
-      openBigPicture(picture);
-    });
-
-    picturesFragment.appendChild(pictureElement);
+    const element = pictureTemplate.cloneNode(true);
+    element.querySelector('.picture__img').src = picture.url;
+    element.querySelector('.picture__likes').textContent = picture.likes;
+    element.querySelector('.picture__comments').textContent = picture.comments.length;
+    fragment.appendChild(element);
   });
-
-  picturesContainer.appendChild(picturesFragment);
+  picturesContainer.appendChild(fragment);
 };
 
 export { renderPictures };
