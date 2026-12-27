@@ -1,32 +1,28 @@
-import { resetImageEffects } from './effects.js';
-import { sendData } from './api.js';
+import { resetImageEffects, onSmallerButtonClick, onBiggerButtonClick } from './effects.js';
+import { initAvatar } from './avatar.js';
 
 const uploadForm = document.querySelector('.img-upload__form');
-const hashtagsInput = uploadForm.querySelector('.text__hashtags');
-const descriptionInput = uploadForm.querySelector('.text__description');
+const fileInput = uploadForm.querySelector('.img-upload__input');
+const overlay = uploadForm.querySelector('.img-upload__overlay');
+const cancelButton = uploadForm.querySelector('.img-upload__cancel');
+const smallerButton = document.querySelector('.scale__control--smaller');
+const biggerButton = document.querySelector('.scale__control--bigger');
 
-const pristine = new window.Pristine(uploadForm, {
-  classTo: 'img-upload__field-wrapper',
-  errorClass: 'has-danger',
-  successClass: 'has-success',
-  errorTextParent: 'img-upload__field-wrapper',
-  errorTextTag: 'div',
-  errorTextClass: 'text-help'
-}, false);
+initAvatar();
 
-// Используем переменные, чтобы ESLint не ругался (критерий no-unused-vars)
-pristine.addValidator(hashtagsInput, (value) => value.length < 100, '');
-pristine.addValidator(descriptionInput, (value) => value.length < 140, '');
+smallerButton.addEventListener('click', onSmallerButtonClick);
+biggerButton.addEventListener('click', onBiggerButtonClick);
 
-uploadForm.addEventListener('submit', (evt) => {
-  evt.preventDefault();
-  if (pristine.validate()) {
-    const submitButton = uploadForm.querySelector('#upload-submit');
-    submitButton.disabled = true;
-    sendData(
-      () => { uploadForm.reset(); },
-      () => { /* ошибка */ },
-      new FormData(uploadForm)
-    ).finally(() => { submitButton.disabled = false; });
-  }
+const closeUploadForm = () => {
+  overlay.classList.add('hidden');
+  document.body.classList.remove('modal-open');
+  uploadForm.reset();
+  resetImageEffects();
+};
+
+fileInput.addEventListener('change', () => {
+  overlay.classList.remove('hidden');
+  document.body.classList.add('modal-open');
 });
+
+cancelButton.addEventListener('click', closeUploadForm);
