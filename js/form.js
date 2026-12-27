@@ -30,18 +30,10 @@ uploadForm.addEventListener('submit', (evt) => {
   if (pristine.validate()) {
     const submitButton = uploadForm.querySelector('#upload-submit');
     submitButton.disabled = true;
-    fetch('https://29.javascript.htmlacademy.pro/kekstagram', {
-      method: 'POST',
-      body: new FormData(uploadForm),
-    })
-      .then((response) => {
-        if (response.ok) {
-          closeUploadForm();
-        } else {
-          throw new Error();
-        }
-      })
-      .catch(() => { /* сообщение об ошибке */ })
-      .finally(() => { submitButton.disabled = false; });
+    sendData(
+      () => { closeUploadForm(); },
+      () => { /* здесь по желанию можно добавить показ окна ошибки */ },
+      new FormData(uploadForm)
+    ).finally(() => { submitButton.disabled = false; });
   }
 });
