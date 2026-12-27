@@ -1,3 +1,4 @@
+import { sendData } from './api.js';
 const uploadForm = document.querySelector('.img-upload__form');
 const fileInput = uploadForm.querySelector('.img-upload__input');
 const overlay = uploadForm.querySelector('.img-upload__overlay');
@@ -13,7 +14,6 @@ const pristine = new window.Pristine(uploadForm, {
   errorTextTag: 'div',
   errorTextClass: 'text-help'
 }, false);
-
 const closeUploadForm = () => {
   overlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
@@ -23,7 +23,6 @@ const closeUploadForm = () => {
 };
 
 cancelButton.addEventListener('click', () => closeUploadForm());
-
 uploadForm.addEventListener('submit', (evt) => {
   evt.preventDefault();
   if (pristine.validate()) {

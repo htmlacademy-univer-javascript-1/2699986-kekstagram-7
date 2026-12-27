@@ -10,3 +10,4 @@ const getData = () =>
     });
 
 export { getData };
+
